@@ -1,0 +1,16 @@
+/* -- Estilos Globales -- */
+
+/* Elimina márgenes y rellenos por defecto del navegador */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Le decimos al HTML y al body que ocupen el 100% de la altura */
+  width: 100%;
+  overflow: hidden; /* Evita barras de scroll innecesarias */
+}
+
+/* Asegúrate de que el div raíz de React también ocupe todo el espacio */
+#root {
+  height: 100%;
+  width: 100%;
+}

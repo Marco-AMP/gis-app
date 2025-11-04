@@ -1,0 +1,230 @@
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+/* Reset básico */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+  background-color: #1a1a1a; 
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.map-wrapper {
+  flex-grow: 1; 
+  height: 100vh;
+  z-index: 1;
+}
+
+/* ======================================= */
+/* BARRA LATERAL (SIDEBAR)                 */
+/* ======================================= */
+.sidebar {
+  width: 350px;
+  min-width: 350px;
+  height: 100vh;
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+  z-index: 1000;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+  box-sizing: border-box; 
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar.hidden {
+  transform: translateX(100%);
+  min-width: 0;
+  width: 0;
+  padding: 0;
+}
+
+.sidebar-header {
+  padding: 20px 20px 10px 20px;
+  border-bottom: 1px solid #444;
+}
+
+.sidebar-header h2 {
+  color: #00A86B; 
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sidebar-header p {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin: 5px 0 0 0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+}
+.close-btn:hover {
+  color: #fff;
+}
+
+/* ======================================= */
+/* PESTAÑAS (TABS)                         */
+/* ======================================= */
+.tabs-container {
+  display: flex;
+  background-color: #2c2c2c;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 10px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #aaa;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background-color: #333;
+}
+
+.tab.active {
+  color: #fff;
+}
+
+.sidebar-content {
+  padding: 20px;
+}
+
+/* ======================================= */
+/* TARJETAS DE MÉTRICAS (KPIs)             */
+/* ======================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.kpi-card {
+  /* CAMBIO: Ligeramente más claro para que no sea negro puro */
+  background-color: #262626; 
+  border-radius: 8px;
+  padding: 15px;
+  /* CAMBIO: Añadimos un borde sutil para profundidad */
+  border: 1px solid #333; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+}
+
+.kpi-card-title {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.kpi-card-title svg {
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.kpi-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.kpi-card-value span {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #aaa;
+  margin-left: 5px;
+}
+
+/* ======================================= */
+/* ESTILOS DE KPI POR TIPO                 */
+/* ======================================= */
+.kpi-card.kpi-population {
+  border-left: 4px solid #00A86B; /* Verde */
+}
+.kpi-card.kpi-population .kpi-card-title svg {
+  color: #00A86B;
+}
+
+.kpi-card.kpi-warning {
+  border-left: 4px solid #ffbf00; /* Naranja/Ámbar */
+}
+.kpi-card.kpi-warning .kpi-card-title svg {
+  color: #ffbf00;
+}
+
+.kpi-card.kpi-competition {
+  border-left: 4px solid #FF0000; /* ¡CAMBIO! Rojo para competencia */
+}
+.kpi-card.kpi-competition .kpi-card-title svg {
+  color: #FF0000; /* ¡CAMBIO! Rojo para competencia */
+}
+
+
+/* ======================================= */
+/* GRÁFICOS (CHARTS)                       */
+/* ======================================= */
+.chart-container {
+  /* CAMBIO: Ligeramente más claro para que no sea negro puro */
+  background-color: #262626; 
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  /* CAMBIO: Añadimos un borde sutil para profundidad */
+  border: 1px solid #333; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+}
+
+.chart-container h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+  font-size: 1.1rem;
+}
+
+/* Estilos para el loader */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+.loader {
+  font-size: 1.2rem;
+  color: #00A86B;
+  font-weight: bold;
+}
+
+/* ======================================= */
+/* ESTILOS PARA LOS ICONOS PERSONALIZADOS  */
+/* ======================================= */
+.custom-react-icon {
+  background: transparent; 
+  border: none; 
+  text-align: center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+.custom-react-icon svg {
+  position: relative;
+  top: 3px;
+}
